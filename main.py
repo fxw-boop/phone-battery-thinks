@@ -13,7 +13,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, f"line is {len(LINE)} chars, gate is 1-200"
+    line = LINE.strip()
+    assert line == LINE and "\n" not in line, "entry must be one clean line"
+    assert 1 <= len(line) <= 200, f"line is {len(line)} chars, gate is 1-200"
     assert len(LINE.split()) <= 25, f"line is {len(LINE.split())} words, cap is 25"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
